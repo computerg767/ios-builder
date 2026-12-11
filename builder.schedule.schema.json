@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MobAI-App/ios-builder/main/builder.schedule.schema.json",
+  "title": "ios-builder Schedule Configuration",
+  "description": "Configuration for scheduled iOS builds in MobAI-App/ios-builder",
+  "type": "object",
+  "required": [
+    "enabled",
+    "profile",
+    "provider",
+    "timezone",
+    "days",
+    "time"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable or disable scheduled CI builds."
+    },
+    "name": {
+      "type": "string",
+      "default": "thursday-qa-3am",
+      "description": "Human-readable identifier for this schedule."
+    },
+    "profile": {
+      "type": "string",
+      "default": "preview",
+      "description": "ios-builder build profile to run (e.g., development, preview, production)."
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "github",
+        "codemagic",
+        "bitrise"
+      ],
+      "default": "github",
+      "description": "Target CI provider for workflow generation."
+    },
+    "branch": {
+      "type": "string",
+      "default": "main",
+      "description": "Git branch checked out by scheduled CI runs."
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/Toronto",
+      "description": "IANA timezone name (e.g., America/Toronto, America/Los_Angeles, Europe/London, UTC)."
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "daily",
+          "weekdays"
+        ]
+      },
+      "minItems": 1,
+      "default": [
+        "thu"
+      ],
+      "description": "Days of the week in local timezone, or 'daily' / 'weekdays'."
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "default": "03:00",
+      "description": "Local 24-hour time (HH:MM) to trigger the build."
+    },
+    "cronUTC": {
+      "type": "string",
+      "description": "Computed 5-field UTC cron expression used by CI schedulers."
+    },
+    "dstNotice": {
+      "type": "string",
+      "description": "Optional informational note when the configured timezone observes Daylight Saving Time."
+    }
+  }
+}
